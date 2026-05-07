@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetriKa Remote</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #0f172a; font-family: 'Inter', sans-serif; }
+        .remote-case {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 20px 20px 60px #080c14, -5px -5px 20px rgba(255,255,255,0.05);
+        }
+        .btn-circle {
+            transition: all 0.2s ease;
+            box-shadow: 4px 4px 10px #080c14, -2px -2px 8px rgba(255,255,255,0.05);
+        }
+        .btn-circle:active {
+            transform: scale(0.92);
+            box-shadow: inset 4px 4px 10px #080c14, inset -2px -2px 8px rgba(255,255,255,0.05);
+        }
+        .power-btn { color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+        .nav-center { background: radial-gradient(circle, #334155 0%, #1e293b 100%); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="remote-case w-full max-w-[320px] rounded-[3rem] p-8">
+        
+        <div class="flex justify-between items-center mb-10">
+            <button onclick="press('POWER')" class="btn-circle w-14 h-14 rounded-full flex items-center justify-center bg-slate-800">
+                <i class="fa-solid fa-power-off power-btn text-xl"></i>
+            </button>
+            <div class="text-slate-500 text-[10px] font-bold tracking-widest uppercase">MetriKa Pro</div>
+            <button onclick="press('SOURCE')" class="btn-circle w-14 h-14 rounded-full flex items-center justify-center bg-slate-800">
+                <i class="fa-solid fa-right-to-bracket text-slate-300"></i>
+            </button>
+        </div>
+
+        <div class="relative w-48 h-48 mx-auto mb-10">
+            <div class="nav-center absolute inset-0 rounded-full border border-slate-700"></div>
+            
+            <button onclick="press('UP')" class="absolute top-2 left-1/2 -translate-x-1/2 text-slate-400 hover:text-white"><i class="fa-solid fa-caret-up text-2xl"></i></button>
+            <button onclick="press('DOWN')" class="absolute bottom-2 left-1/2 -translate-x-1/2 text-slate-400 hover:text-white"><i class="fa-solid fa-caret-down text-2xl"></i></button>
+            <button onclick="press('LEFT')" class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"><i class="fa-solid fa-caret-left text-2xl"></i></button>
+            <button onclick="press('RIGHT')" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"><i class="fa-solid fa-caret-right text-2xl"></i></button>
+            
+            <button onclick="press('OK')" class="btn-circle absolute inset-12 rounded-full bg-slate-700 flex items-center justify-center text-white font-bold border border-slate-600">
+                OK
+            </button>
+        </div>
+
+        <div class="flex justify-around items-center mb-10 bg-slate-900/50 py-6 rounded-2xl">
+            <div class="flex flex-col items-center gap-4">
+                <button onclick="press('VOL_UP')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-plus"></i></button>
+                <span class="text-[10px] text-slate-500 font-bold">VOL</span>
+                <button onclick="press('VOL_DOWN')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-minus"></i></button>
+            </div>
+            
+            <button onclick="press('MUTE')" class="btn-circle w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">
+                <i class="fa-solid fa-volume-xmark"></i>
+            </button>
+
+            <div class="flex flex-col items-center gap-4">
+                <button onclick="press('CH_UP')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-chevron-up"></i></button>
+                <span class="text-[10px] text-slate-500 font-bold">CH</span>
+                <button onclick="press('CH_DOWN')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+            <button onclick="press('NETFLIX')" class="py-2 bg-zinc-800 rounded-lg text-[10px] font-bold text-red-600 border border-red-900/30">NETFLIX</button>
+            <button onclick="press('YOUTUBE')" class="py-2 bg-zinc-800 rounded-lg text-[10px] font-bold text-white border border-slate-700">YouTube</button>
+        </div>
+
+    </div>
+
+    <script>
+        function press(command) {
+            // Feedback tátil (vibração) para dispositivos móveis
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+            
+            console.log("Enviando comando: " + command);
+            
+            // Aqui você conectaria com a API da sua TV
+            // Exemplo: fetch(`http://192.168.1.50:8080/api/v1/key/${command}`)
+        }
+    </script>
+</body>
+</html>
